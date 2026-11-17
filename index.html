@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexander Kronau</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Alexander Kronau, software engineer working on security and AI.">
+<style>
+  :root {
+    --bg: #0d1117; --panel: #131a23; --line: #222c39;
+    --text: #e6edf3; --muted: #93a0b0; --accent: #4fd1a1;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 5; background: rgba(13, 17, 23, .9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 58px; }
+  nav .name { font-weight: 600; color: var(--text); }
+  nav .links a { margin-left: 26px; font-size: 14px; color: var(--muted); }
+  nav .links a:hover { color: var(--text); text-decoration: none; }
+
+  .hero { padding: 72px 0 64px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 250px; gap: 52px; align-items: center; }
+  h1 { font-size: clamp(34px, 5vw, 48px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 20px; }
+  .hero p { color: var(--muted); font-size: 17px; margin: 0 0 14px; max-width: 560px; }
+  .hero p:first-of-type { color: var(--text); }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .btn { padding: 10px 17px; border-radius: 8px; font-size: 14px; font-weight: 500;
+         border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+  .btn:hover { border-color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #06271c; }
+  .photo { width: 250px; height: 250px; border-radius: 14px; object-fit: cover; border: 1px solid var(--line); display: block; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); scroll-margin-top: 58px; }
+  h2 { font-size: 26px; letter-spacing: -0.015em; margin: 0 0 28px; }
+
+  .project { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 28px; margin-bottom: 18px; }
+  .project header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 10px; }
+  .project h3 { font-size: 20px; margin: 0; }
+  .meta { font-size: 13px; color: var(--muted); }
+  .project p { color: var(--muted); margin: 0 0 12px; }
+  .project p:last-child { margin-bottom: 0; }
+  .tags { font-size: 13px; color: var(--accent); margin: 14px 0 0 !important; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 20px; }
+  .split h4 { font-size: 14px; font-weight: 600; margin: 0 0 10px; }
+  .split ol, .split ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .split li { margin-bottom: 5px; }
+  .split li::marker { color: var(--accent); }
+  .split b { color: var(--text); font-weight: 500; }
+  .note { font-size: 13px; margin-top: 16px !important; }
+
+  .job { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .job:first-of-type { border-top: 0; padding-top: 0; }
+  .job:last-of-type { padding-bottom: 0; }
+  .when { font-size: 14px; color: var(--muted); padding-top: 2px; }
+  .job h3 { font-size: 17px; margin: 0; }
+  .org { color: var(--muted); font-size: 15px; margin-bottom: 8px; }
+  .job ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .job li { margin-bottom: 4px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
+  .card h3 { font-size: 17px; margin: 0 0 14px; }
+  .item { margin-bottom: 12px; }
+  .item:last-child { margin-bottom: 0; }
+  .two .item { margin-bottom: 0; }
+  .item b { display: block; font-weight: 600; font-size: 15px; }
+  .item span { color: var(--muted); font-size: 14px; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 44px; text-align: center; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 800px) {
+    .hero .wrap, .split, .two { grid-template-columns: 1fr; }
+    .hero { padding: 40px 0 44px; }
+    .hero .wrap { gap: 26px; }
+    .photo { width: 170px; height: 170px; order: -1; }
+    .job { grid-template-columns: 1fr; gap: 4px; }
+    .project { padding: 22px; }
+    nav .links a { margin-left: 16px; }
+  }
+  @media (max-width: 480px) { .wrap { padding: 0 16px; } nav .name { display: none; } nav .links a { margin: 0 18px 0 0; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="name" href="#top">Alexander Kronau</a>
+    <span class="links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="assets/Alexander_Kronau_Resume.pdf?v=20">Resume</a>
+    </span>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Alexander Kronau</h1>
+      <p>I'm a software engineer at Fitch Group, where I build authentication, data ingestion, and machine learning
+        pipelines on AWS.</p>
+      <p>With an M.S. in Computer Engineering (Secure Compute) from Iowa State, outside of work I build security
+        tooling, where AI meets offense and defense.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">Projects</a>
+        <a class="btn" href="assets/Alexander_Kronau_Resume.pdf?v=20">Resume (PDF)</a>
+        <a class="btn" href="https://www.linkedin.com/in/alexander-k-8691a925a/" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Klondiked" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <img class="photo" src="assets/headshot.jpg" alt="Alexander Kronau" width="250" height="250">
+  </div>
+</header>
+
+<main>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <article class="project">
+      <header><h3>Autonomous Pentesting Agent</h3><span class="meta">Personal project · air-gapped lab</span></header>
+      <p>An agent that attacks a deliberately vulnerable VM on its own, from network discovery to a root shell and
+        lateral movement. It runs on a local 8B model with no cloud calls, with evidence gating and supervisor
+        checkpointing.</p>
+      <div class="split">
+        <div>
+          <h4>Attack chain</h4>
+          <ol>
+            <li>Host discovery and service scanning</li>
+            <li>Web enumeration and app fingerprinting</li>
+            <li>SQL injection and database dump</li>
+            <li>Offline password-hash cracking</li>
+            <li>SSH access with recovered credentials</li>
+            <li>Kernel exploit to a verified root shell</li>
+            <li>Lateral movement to a second host</li>
+          </ol>
+        </div>
+        <div>
+          <h4>Controls around the model</h4>
+          <ul>
+            <li><b>Evidence gating:</b> each stage unlocks only after real tool output proves the last one worked.</li>
+            <li><b>Supervisor:</b> a fixed checkpoint list outside the model picks the next step and halts on stalls.</li>
+            <li><b>Hard limits:</b> per-tool watchdogs, a tool-call ceiling, and retry caps.</li>
+            <li><b>Audit log:</b> every action and result recorded, with secrets left out.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tags">Tools: fping · nmap · gobuster · wget · sqlmap · OpenSSH · gcc · public SQLi and kernel-privesc exploits</p>
+      <p class="tags" style="margin-top:4px !important">Built with: LangGraph · Ollama (Qwen3 8B) · Python · SQLite</p>
+      <p class="note">Run only against my own lab machines. The code is private.</p>
+    </article>
+
+    <article class="project">
+      <header><h3>Parasitic Federated Learning</h3><span class="meta">M.S. creative component · 2026</span></header>
+      <p>I wanted to answer the question: could a botnet quietly train AI models on the machines it infects? I built a
+        testbed to find out: federated learning across a set of VMs, with a controller that monitors browser latency on
+        each host and throttles the training's CPU share to conceal resource utilization from users.</p>
+      <div class="split">
+        <div>
+          <h4>How it works</h4>
+          <ul>
+            <li>A controller VM coordinates Flower / FedAvg training rounds across heterogeneous Debian clients of
+              different CPU strengths.</li>
+            <li>Each client runs training as a systemd service with an adjustable CPU quota, and exposes telemetry
+              through a Flask REST agent.</li>
+            <li>The controller measures real user-perceived latency by timing a headless browser page load, then
+              raises or lowers each client's CPU quota to keep latency inside a target band.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>What I found</h4>
+          <ul>
+            <li>Training still finished every round while the controller pulled latency back inside its target band,
+              so the workload's footprint can be hidden under normal use.</li>
+            <li>Over time the load self-balanced onto stronger nodes and the weaker node's quota settled into a stable
+              range.</li>
+            <li>Adding more weak clients hurt more than it helped, since round synchronization overhead outweighed the
+              extra compute.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tags">Flower · FedAvg · Flask · systemd · Debian VMs · scikit-learn</p>
+    </article>
+
+    <article class="project">
+      <header><h3>SCADA Substation Defense</h3><span class="meta">M.S. coursework · power-grid testbed</span></header>
+      <p>I attacked, then defended a substation segment in Iowa State's PowerCyber SCADA testbed, protecting a network
+        that hosted a remote terminal unit (RTU) and a SIEM.</p>
+      <div class="split">
+        <div>
+          <h4>Attack</h4>
+          <ul>
+            <li>Mapped the segment with host discovery and service/version scans from an adversary host across the WAN.</li>
+            <li>Found an end-of-life Windows host with an unpatched SMB service, SSH exposed beyond the control network,
+              and DNP3 control traffic (TCP/20000) open to command spoofing and modification.</li>
+            <li>Framed each weakness against the MITRE ATT&amp;CK and D3FEND stages it mapped to.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Defense</h4>
+          <ul>
+            <li>Based on the existing topology, I designed and implemented an NGFW/IPS at the WAN-to-substation
+              boundary, screening all inbound traffic.</li>
+            <li>Used an allowlist strategy with fine-grained, per-protocol rules (DNP3, SMB, SSH, ICMP) that admit only
+              known control-center sources.</li>
+            <li>Baseline-tested each attack, then traced enforcement gaps through NAT, port-forwarding, routing, and the
+              rule engine, a reminder that placement and address translation matter as much as the rules.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tags">Untangle NGFW/IPS · nmap · OpenVAS · DNP3 · MITRE ATT&amp;CK / D3FEND</p>
+    </article>
+
+    <article class="project">
+      <header><h3>Phishing Email Detector</h3><span class="meta">M.S. coursework · team of 3</span></header>
+      <p>A classifier that flags phishing email before a user sees it, built to measure how much natural-language
+        features actually help on a dataset of over 200,000 messages.</p>
+      <div class="split">
+        <div>
+          <h4>Approach</h4>
+          <ul>
+            <li>Trained decision tree, logistic regression, random forest, and MLP models first on metadata alone, then
+              again with TF-IDF text features from the subject and body.</li>
+            <li>Added a fine-tuned DistilBERT transformer reading raw text, to catch tone and urgency the TF-IDF models
+              miss.</li>
+            <li>Tuned per-model decision thresholds on a validation split instead of a flat 0.5 cutoff.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Results</h4>
+          <ul>
+            <li>Adding NLP features lifted every model; the MLP went from about 0.88 to 0.99 F1.</li>
+            <li>DistilBERT scored highest at roughly 0.99 F1, with precision above recall, so it rarely false-flags.</li>
+            <li>A weighted ensemble feeds a real-time analyzer that sorts a new email into phishing, suspicious, or
+              legitimate for analyst triage.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tags">scikit-learn · DistilBERT · Hugging Face · TF-IDF · pandas</p>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="when">Sept 2026 – Present</div>
+      <div>
+        <h3>Software Engineer, Ratings Data &amp; Research</h3>
+        <div class="org">Fitch Group · Chicago, IL</div>
+        <ul>
+          <li>Build data ingestion and machine learning pipelines on AWS.</li>
+          <li>Built token-based authentication for a backend API in Python, using Auth0 and JWTs.</li>
+          <li>Build full-stack features across JavaScript micro-frontends and Java/Python backend microservices on an
+            Agile team.</li>
+          <li>Diagnose and fix defects that span multiple repositories and legacy services.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">Aug 2024 – Dec 2024</div>
+      <div>
+        <h3>Teaching Assistant, Computer Networking &amp; Data Communications</h3>
+        <div class="org">Iowa State University · Ames, IA</div>
+        <ul>
+          <li>Guided students through network-stack troubleshooting in labs, covering traffic behavior and protocol
+            interactions.</li>
+          <li>Introduced core network security concepts: access control, common attack vectors, and secure protocol
+            behavior.</li>
+          <li>Helped students debug their C programming projects and build a structured approach to problem solving.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">May 2024 – Aug 2024</div>
+      <div>
+        <h3>Information Services Voice Engineer Intern</h3>
+        <div class="org">Northwestern Medicine · Chicago, IL</div>
+        <ul>
+          <li>Worked tickets for hospital voice services on Cisco's UCCE, CUCM, CER, and CUC platforms, which serve
+            millions of users each week.</li>
+          <li>Wrote Python scripts and helped provision voice gateways to keep VoIP service reliable.</li>
+          <li>Designed and built Power Pages applications for inventory management.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">May 2023 – Aug 2023</div>
+      <div>
+        <h3>Mechanical Engineering &amp; Project Management Intern</h3>
+        <div class="org">Midwest Mechanical · Lombard, IL</div>
+        <ul>
+          <li>Tracked the progress of multi-million-dollar projects against schedule and specifications.</li>
+          <li>Produced detailed CAD drawings for mechanical infrastructure.</li>
+          <li>Standardized equipment schedules to make them easier to read and share.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="card">
+      <div class="two" style="gap: 20px 36px">
+        <div class="item"><b>Offensive security</b><span>Penetration testing, recon and enumeration (nmap, gobuster), SQL injection (sqlmap), password attacks (Hydra, John the Ripper), Linux privilege escalation, wireless and man-in-the-middle attacks</span></div>
+        <div class="item"><b>Defensive security &amp; analysis</b><span>NGFW/IPS policy design (Untangle), Wireshark packet analysis, OpenVAS vulnerability scanning, malware reverse engineering (Ghidra, OllyDbg), digital forensics, MITRE ATT&amp;CK and D3FEND</span></div>
+        <div class="item"><b>AI / ML &amp; agents</b><span>LangGraph, tool-calling agents, local LLMs (Ollama), PyTorch, Hugging Face Transformers, scikit-learn, Flower (federated learning), pandas, NumPy</span></div>
+        <div class="item"><b>Cloud &amp; backend</b><span>AWS (Certified Solutions Architect – Associate), JWT authentication with Auth0, REST APIs, microservices, Flask, Spring Boot, MySQL, CI/CD</span></div>
+        <div class="item"><b>Languages</b><span>Python, Java, JavaScript, C, SQL</span></div>
+        <div class="item"><b>Systems &amp; networking</b><span>Linux (Debian/Ubuntu), systemd, virtualization (VirtualBox, Proxmox), TCP/IP, DNS, isolated lab networks, Git</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="card">
+      <div class="item"><b>M.S. Computer Engineering (Secure Compute)</b><span>Iowa State University · 2026 · GPA 3.87</span></div>
+      <div class="item"><b>B.S. Computer Engineering</b><span>Iowa State University · 2025 · GPA 3.34</span></div>
+      <div class="item"><b>AWS Certified Solutions Architect – Associate</b><span>2026</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 Alexander Kronau · <a href="assets/Alexander_Kronau_Resume.pdf?v=20">Resume</a> ·
+  <a href="https://www.linkedin.com/in/alexander-k-8691a925a/" rel="noopener">LinkedIn</a> ·
+  <a href="https://github.com/Klondiked" rel="noopener">GitHub</a>
+</footer>
+
+</body>
+</html>
