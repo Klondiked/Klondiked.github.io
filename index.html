@@ -127,6 +127,58 @@
     <h2>Projects</h2>
 
     <article class="project">
+      <header><h3>Medical Transport Dispatch Platform &amp; AI Phone Agent</h3><span class="meta">Built with a partner · in beta</span></header>
+      <p>A custom dispatch platform for a medical transport company, built with one partner and now in beta. I worked
+        on every part of it and am the sole developer of its Android driver app.</p>
+      <div class="split">
+        <div>
+          <h4>The phone agent</h4>
+          <ul>
+            <li>Runs on Retell voice with Claude Haiku doing the reasoning.</li>
+            <li>Quotes, books, cancels, and reschedules rides by calling the platform's tools mid-call.</li>
+            <li>Takes a message for the office when a caller needs a person.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>The platform</h4>
+          <ul>
+            <li>A Next.js admin app and PostgreSQL behind the dispatch desk.</li>
+            <li>An Android driver app in React Native, which I built on my own.</li>
+            <li>Runs on AWS for HIPAA-regulated data, with encrypted storage and audit logs.</li>
+            <li>Requirements came straight from the company's stakeholders.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tags">Claude · Retell · Next.js · React Native · PostgreSQL · AWS</p>
+    </article>
+
+    <article class="project">
+      <header><h3>Multi-Agent Coding Orchestrator</h3><span class="meta">Personal project</span></header>
+      <p>A ticketing platform that runs Claude and Codex coding agents in parallel and routes each ticket to a
+        suitable model. I developed it with Claude Code.</p>
+      <div class="split">
+        <div>
+          <h4>How agents work in it</h4>
+          <ul>
+            <li>Eight MCP tools let agents list and claim tickets without collisions, lock shared resources such as
+              the GPU, save hand-off notes, ask me questions, propose follow-up tickets, and submit work for review.</li>
+            <li>Each agent is isolated in its own git worktree.</li>
+            <li>Merges are blocked when a branch fails to compile or deletes an unusually large number of files.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Claude API</h4>
+          <ul>
+            <li>Claude Haiku, through the Anthropic SDK with structured outputs, tags tickets and summarizes agent
+              sessions, with automatic fallback to a local model.</li>
+            <li>An evaluation compares it against a TF-IDF/k-NN baseline on precision, recall, and routing agreement.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tags">Claude API · Claude Code · Codex · MCP · Node.js</p>
+    </article>
+
+    <article class="project">
       <header><h3>Autonomous Pentesting Agent</h3><span class="meta">Personal project · air-gapped lab</span></header>
       <p>An agent that attacks a deliberately vulnerable VM on its own, from network discovery to a root shell and
         lateral movement. It runs on a local 8B model with no cloud calls, with evidence gating and supervisor
@@ -320,8 +372,8 @@
       <div class="two" style="gap: 20px 36px">
         <div class="item"><b>Offensive security</b><span>Penetration testing, recon and enumeration (nmap, gobuster), SQL injection (sqlmap), password attacks (Hydra, John the Ripper), Linux privilege escalation, wireless and man-in-the-middle attacks</span></div>
         <div class="item"><b>Defensive security &amp; analysis</b><span>NGFW/IPS policy design (Untangle), Wireshark packet analysis, OpenVAS vulnerability scanning, malware reverse engineering (Ghidra, OllyDbg), digital forensics, MITRE ATT&amp;CK and D3FEND</span></div>
-        <div class="item"><b>AI / ML &amp; agents</b><span>LangGraph, tool-calling agents, local LLMs (Ollama), PyTorch, Hugging Face Transformers, scikit-learn, Flower (federated learning), pandas, NumPy</span></div>
-        <div class="item"><b>Cloud &amp; backend</b><span>AWS (Certified Solutions Architect – Associate), JWT authentication with Auth0, REST APIs, microservices, Flask, Spring Boot, MySQL, CI/CD</span></div>
+        <div class="item"><b>AI / ML &amp; agents</b><span>Claude API, MCP, LangGraph, tool-calling agents, voice agents (Retell), LLM evaluation, local LLMs (Ollama), PyTorch, Hugging Face Transformers, scikit-learn, Flower (federated learning)</span></div>
+        <div class="item"><b>Cloud &amp; backend</b><span>AWS (Certified Solutions Architect – Associate), JWT authentication with Auth0, REST APIs, microservices, Next.js, PostgreSQL, Flask, Spring Boot, MySQL, Docker, CI/CD</span></div>
         <div class="item"><b>Languages</b><span>Python, Java, JavaScript, C, SQL</span></div>
         <div class="item"><b>Systems &amp; networking</b><span>Linux (Debian/Ubuntu), systemd, virtualization (VirtualBox, Proxmox), TCP/IP, DNS, isolated lab networks, Git</span></div>
       </div>
